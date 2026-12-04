@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Akhir - Matematika Kelas 1 SD</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk tipografi bulat ramah anak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'fredoka': ['"Fredoka"', 'sans-serif'],
+                        'nunito': ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        'cream-bg': '#FFFDF5',
+                        'purple-main': '#8B3DFF',
+                        'purple-dark': '#6B21A8',
+                        'purple-soft': '#F3E8FF',
+                        'yellow-star': '#FACC15',
+                        'blue-soft': '#E0F2FE',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #FFFDF5;
+            background-image: radial-gradient(#E9D5FF 1.5px, transparent 1.5px);
+            background-size: 28px 28px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Efek Tombol 3D Ramah Anak */
+        .btn-3d {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+
+        .btn-purple {
+            background: linear-gradient(180deg, #9333EA 0%, #7E22CE 100%);
+            box-shadow: 0 6px 0 #581C87;
+        }
+        .btn-purple:active:not(:disabled) {
+            box-shadow: 0 2px 0 #581C87;
+        }
+
+        .btn-green {
+            background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+            box-shadow: 0 6px 0 #14532D;
+        }
+        .btn-green:active:not(:disabled) {
+            box-shadow: 0 2px 0 #14532D;
+        }
+
+        .btn-option {
+            background-color: #FFFFFF;
+            border: 3px solid #D8B4FE;
+            box-shadow: 0 5px 0 #D8B4FE;
+            transition: all 0.15s ease;
+        }
+        .btn-option:hover:not(:disabled) {
+            border-color: #9333EA;
+            background-color: #FAF5FF;
+            transform: translateY(-2px);
+        }
+        .btn-option:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #D8B4FE;
+        }
+
+        /* Animasi Mengambang & Muncul */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes pulseSpeaker {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .speaking {
+            animation: pulseSpeaker 0.8s infinite;
+            background-color: #FACC15 !important;
+            color: #4C1D95 !important;
+        }
+
+        /* Konfeti Sederhana */
+        .confetti-piece {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            z-index: 50;
+            border-radius: 3px;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            to {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 text-slate-800">
+
+    <!-- Container Utama -->
+    <main class="w-full max-w-2xl bg-white rounded-3xl border-4 border-purple-500 shadow-2xl overflow-hidden relative">
+        
+        <!-- Dekorasi Pita Atas -->
+        <div class="h-4 bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-400 w-full"></div>
+
+        <!-- ================= LAYAR 1: PEMBUKA (WELCOME SCREEN) ================= -->
+        <section id="welcome-screen" class="p-6 sm:p-8 text-center animate-pop">
+            <!-- Header Banner Ungu seperti di buku -->
+            <div class="bg-purple-600 text-white py-3 px-6 rounded-2xl shadow-md inline-flex items-center justify-center gap-3 mb-6 border-2 border-purple-300">
+                <span class="text-yellow-300 text-2xl">★</span>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">EVALUASI AKHIR</h1>
+                <span class="text-yellow-300 text-2xl">★</span>
+            </div>
+
+            <p class="text-purple-700 font-display text-lg sm:text-xl font-semibold mb-4">
+                Matematika Seru • Kelas 1 SD
+            </p>
+
+            <!-- Kotak Aturan Pengerjaan + Maskot Beruang Lucu -->
+            <div class="bg-purple-soft border-3 border-purple-300 rounded-3xl p-5 mb-6 text-left flex flex-col sm:flex-row items-center gap-5 shadow-inner">
+                <!-- Maskot Beruang SVG Membawa Buku -->
+                <div class="w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 animate-float">
+                    <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+                        <!-- Telinga -->
+                        <circle cx="42" cy="36" r="14" fill="#B47B44" stroke="#6B4423" stroke-width="3"/>
+                        <circle cx="42" cy="36" r="7" fill="#FDE68A"/>
+                        <circle cx="98" cy="36" r="14" fill="#B47B44" stroke="#6B4423" stroke-width="3"/>
+                        <circle cx="98" cy="36" r="7" fill="#FDE68A"/>
+                        <!-- Badan -->
+                        <ellipse cx="70" cy="102" rx="32" ry="28" fill="#C68B53" stroke="#6B4423" stroke-width="3"/>
+                        <!-- Kepala -->
+                        <circle cx="70" cy="58" r="30" fill="#C68B53" stroke="#6B4423" stroke-width="3"/>
+                        <!-- Topi Sekolah Kuning -->
+                        <path d="M 48 34 Q 70 20 92 34 Z" fill="#FACC15" stroke="#B45309" stroke-width="2.5"/>
+                        <rect x="44" y="32" width="52" height="5" rx="2.5" fill="#F59E0B"/>
+                        <!-- Moncong -->
+                        <ellipse cx="70" cy="65" rx="13" ry="10" fill="#FEF3C7"/>
+                        <ellipse cx="70" cy="61" rx="5" ry="3.5" fill="#451A03"/>
+                        <path d="M 65 69 Q 70 74 75 69" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Mata -->
+                        <circle cx="58" cy="53" r="3.5" fill="#1E293B"/>
+                        <circle cx="82" cy="53" r="3.5" fill="#1E293B"/>
+                        <circle cx="59" cy="52" r="1.2" fill="#FFFFFF"/>
+                        <circle cx="83" cy="52" r="1.2" fill="#FFFFFF"/>
+                        <!-- Pipi Merona -->
+                        <ellipse cx="52" cy="61" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+                        <ellipse cx="88" cy="61" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+                        <!-- Tangan Kiri Melambai -->
+                        <path d="M 40 92 Q 20 75 28 62" fill="none" stroke="#C68B53" stroke-width="13" stroke-linecap="round"/>
+                        <path d="M 40 92 Q 20 75 28 62" fill="none" stroke="#6B4423" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Buku Hijau di Tangan -->
+                        <rect x="54" y="86" width="34" height="28" rx="4" fill="#4ADE80" stroke="#15803D" stroke-width="2.5" transform="rotate(-8 70 100)"/>
+                        <line x1="60" y1="93" x2="80" y2="90" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="61" y1="100" x2="77" y2="98" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="flex-1">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="font-display text-lg font-bold text-purple-800">Aturan Bermain & Belajar:</h2>
+                        <button onclick="speakText('Halo Adik Pintar! Mari kita kerjakan 10 soal matematika seru. Kalau belum lancar membaca, tekan saja tombol suara berwarna kuning ya. Tetap semangat!')" 
+                                class="bg-amber-300 hover:bg-amber-400 text-purple-900 p-2 rounded-full shadow transition" title="Dengarkan Aturan">
+                            🔊
+                        </button>
+                    </div>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 font-semibold">
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-600 font-bold">⭐</span>
+                            <span>Ada <b>10 soal seru</b> (9 pilihan ganda & 1 isian angka).</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-600 font-bold">🔊</span>
+                            <span>Tekan tombol <b>Suara</b> jika ingin soal dibacakan.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-600 font-bold">💡</span>
+                            <span>Kalau salah tidak apa-apa, langsung ada penjelasannya!</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Input Nama Siswa -->
+            <div class="max-w-sm mx-auto mb-6">
+                <label for="student-name" class="block text-sm font-bold text-purple-800 mb-1.5">
+                    Siapa namamu, Adik? (Boleh dikosongkan)
+                </label>
+                <input type="text" id="student-name" placeholder="Contoh: Budi / Siti..." maxlength="25"
+                       class="w-full px-4 py-3 text-center text-lg font-bold text-purple-900 bg-purple-50 border-3 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 transition">
+            </div>
+
+            <!-- Tombol Mulai -->
+            <button onclick="startQuiz()" 
+                    class="btn-3d btn-purple text-white font-display text-xl sm:text-2xl font-bold py-4 px-10 rounded-2xl inline-flex items-center gap-3 cursor-pointer">
+                <span>Mulai Kuis</span>
+                <span class="text-2xl">🚀</span>
+            </button>
+        </section>
+
+        <!-- ================= LAYAR 2: AREA KUIS (QUIZ SCREEN) ================= -->
+        <section id="quiz-screen" class="hidden p-4 sm:p-7">
+            <!-- Header Progress & Bintang -->
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2 bg-purple-100 px-3.5 py-1.5 rounded-full border-2 border-purple-300">
+                    <span class="font-display font-bold text-purple-800 text-sm sm:text-base">
+                        Soal <span id="current-q-num">1</span> / 10
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="flex-1 h-4 bg-purple-100 rounded-full overflow-hidden border-2 border-purple-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-500 to-amber-400 transition-all duration-500 rounded-full" style="width: 10%;"></div>
+                </div>
+
+                <!-- Skor Bintang -->
+                <div class="flex items-center gap-1.5 bg-amber-100 px-3.5 py-1.5 rounded-full border-2 border-amber-300">
+                    <span class="text-amber-500 text-lg">⭐</span>
+                    <span id="star-count" class="font-display font-bold text-amber-800 text-sm sm:text-base">0</span>
+                </div>
+            </div>
+
+            <!-- Kartu Soal -->
+            <div id="question-card" class="bg-white border-3 border-purple-300 rounded-3xl p-4 sm:p-6 shadow-sm mb-5 animate-pop">
+                <!-- Baris Nomor Soal, Pertanyaan & Tombol Speaker -->
+                <div class="flex items-start gap-3 sm:gap-4 mb-4">
+                    <div id="badge-q-num" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-purple-600 text-white font-display font-bold text-lg sm:text-xl flex items-center justify-center flex-shrink-0 shadow">
+                        1
+                    </div>
+                    <h2 id="question-text" class="flex-1 font-display text-lg sm:text-2xl font-semibold text-slate-800 leading-snug pt-1">
+                        Memuat soal...
+                    </h2>
+                    <button id="btn-speak-question" onclick="readCurrentQuestion()" 
+                            class="bg-amber-300 hover:bg-amber-400 active:scale-95 text-purple-950 font-bold px-3 py-2 rounded-2xl border-2 border-amber-500 shadow-sm flex items-center gap-1.5 flex-shrink-0 transition cursor-pointer"
+                            title="Bacakan Soal">
+                        <span class="text-xl">🔊</span>
+                        <span class="text-xs sm:text-sm hidden sm:inline">Baca</span>
+                    </button>
+                </div>
+
+                <!-- Wadah Ilustrasi Visual SVG / HTML -->
+                <div id="visual-container" class="bg-blue-soft/80 border-2 border-sky-200 rounded-2xl p-3 sm:p-5 mb-5 flex items-center justify-center min-h-[140px]">
+                    <!-- Visual dirender dinamis oleh JavaScript -->
+                </div>
+
+                <!-- Wadah Pilihan Jawaban (Soal 1-9) atau Keypad Angka (Soal 10) -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Pilihan dirender dinamis -->
+                </div>
+            </div>
+
+            <!-- Kotak Umpan Balik / Pembahasan (Muncul langsung setelah menjawab) -->
+            <div id="feedback-box" class="hidden rounded-3xl p-4 sm:p-5 border-3 mb-4 animate-pop">
+                <div class="flex items-start justify-between gap-3 mb-2">
+                    <div class="flex items-center gap-2.5">
+                        <span id="feedback-icon" class="text-3xl">🌟</span>
+                        <h3 id="feedback-title" class="font-display text-lg sm:text-xl font-bold">
+                            Hebat! Jawabanmu Benar!
+                        </h3>
+                    </div>
+                    <button id="btn-speak-explanation" onclick="readCurrentExplanation()"
+                            class="bg-white/90 hover:bg-white text-slate-800 font-bold px-3 py-1.5 rounded-xl border-2 border-current/20 shadow-sm flex items-center gap-1.5 text-xs sm:text-sm flex-shrink-0 cursor-pointer">
+                        <span>🔊</span>
+                        <span>Dengar Penjelasan</span>
+                    </button>
+                </div>
+                
+                <p id="feedback-explanation" class="text-sm sm:text-base font-semibold leading-relaxed mb-4">
+                    Penjelasan muncul di sini.
+                </p>
+
+                <div class="flex justify-end">
+                    <button id="btn-next" onclick="nextQuestion()" 
+                            class="btn-3d btn-purple text-white font-display text-base sm:text-lg font-bold py-3 px-6 rounded-2xl inline-flex items-center gap-2 cursor-pointer">
+                        <span id="btn-next-text">Lanjut Soal Berikutnya</span>
+                        <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LAYAR 3: HASIL AKHIR (RESULT SCREEN) ================= -->
+        <section id="result-screen" class="hidden p-6 sm:p-8 text-center animate-pop">
+            <div id="result-trophy" class="text-6xl sm:text-7xl mb-3 animate-float">🏆</div>
+            
+            <h2 id="result-greeting" class="font-display text-2xl sm:text-3xl font-bold text-purple-800 mb-2">
+                Selamat, Adik Pintar!
+            </h2>
+            <p id="result-subtitle" class="text-slate-600 font-semibold text-base sm:text-lg mb-6">
+                Kamu telah menyelesaikan Evaluasi Akhir Matematika!
+            </p>
+
+            <!-- Kartu Nilai Besar -->
+            <div class="bg-gradient-to-b from-purple-100 to-amber-50 border-3 border-purple-300 rounded-3xl p-6 max-w-sm mx-auto mb-6 shadow-inner">
+                <p class="text-sm font-bold uppercase tracking-wider text-purple-700 mb-1">Nilai Kamu</p>
+                <div class="font-display text-6xl sm:text-7xl font-bold text-purple-600 mb-2" id="final-score">
+                    100
+                </div>
+                <div id="pass-badge" class="inline-block px-4 py-1.5 rounded-full font-bold text-sm bg-green-500 text-white shadow-sm">
+                    🌟 Lulus dengan Sangat Baik!
+                </div>
+                <p class="text-sm text-slate-600 font-bold mt-3">
+                    Benar <span id="correct-total" class="text-green-600">10</span> dari 10 soal
+                </p>
+            </div>
+
+            <!-- Rincian Nomor Soal -->
+            <div class="mb-7">
+                <p class="text-sm font-bold text-slate-700 mb-3">Catatan Jawabanmu:</p>
+                <div id="review-grid" class="grid grid-cols-5 gap-2.5 max-w-md mx-auto">
+                    <!-- Kotak nomor 1-10 dirender JS -->
+                </div>
+            </div>
+
+            <!-- Tombol Main Lagi -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="readResultSummary()" 
+                        class="btn-3d bg-amber-300 text-purple-950 font-display text-lg font-bold py-3.5 px-6 rounded-2xl inline-flex items-center gap-2 cursor-pointer">
+                    <span>🔊</span>
+                    <span>Dengar Hasil</span>
+                </button>
+                <button onclick="restartQuiz()" 
+                        class="btn-3d btn-purple text-white font-display text-lg font-bold py-3.5 px-8 rounded-2xl inline-flex items-center gap-2 cursor-pointer">
+                    <span>Main Lagi</span>
+                    <span>🔄</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-4 text-center text-xs sm:text-sm text-purple-800/70 font-semibold">
+        Belajar Matematika Menyenangkan • Kelas 1 SD
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. AUDIO ENGINE (WEB AUDIO API) - TANPA FILE EKSTERNAL
+           Menghasilkan bunyi klik lembut, nada "Hore/Benar", dan nada "Coba Lagi"
+           ========================================================================= */
+        const AudioEngine = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) this.ctx = new AudioContext();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+            playClick() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(300, this.ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 0.08);
+                } catch (e) {}
+            },
+            playCorrect() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    // Melodi ceria C5 - E5 - G5 - C6
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        const startTime = this.ctx.currentTime + idx * 0.09;
+                        osc.frequency.setValueAtTime(freq, startTime);
+                        gain.gain.setValueAtTime(0.2, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.28);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(startTime);
+                        osc.stop(startTime + 0.28);
+                    });
+                } catch (e) {}
+            },
+            playWrong() {
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    // Nada lembut turun (tidak mengagetkan anak)
+                    const notes = [330, 277.18];
+                    notes.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        const startTime = this.ctx.currentTime + idx * 0.16;
+                        osc.frequency.setValueAtTime(freq, startTime);
+                        gain.gain.setValueAtTime(0.18, startTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.25);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(startTime);
+                        osc.stop(startTime + 0.25);
+                    });
+                } catch (e) {}
+            }
+        };
+
+        /* =========================================================================
+           2. TEXT-TO-SPEECH (WEB SPEECH API BAHASA INDONESIA)
+           Membacakan soal dan penjelasan dengan kecepatan ramah anak kelas 1
+           ========================================================================= */
+        function speakText(text, btnElement = null) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel(); // Hentikan suara sebelumnya
+
+            // Bersihkan simbol matematika agar dibaca natural dalam bahasa Indonesia
+            const cleanText = text
+                .replace(/\+/g, ' ditambah ')
+                .replace(/-/g, ' dikurangi ')
+                .replace(/=/g, ' sama dengan ')
+                .replace(/\?/g, ' titik-titik ')
+                .replace(/\.\.\./g, ' titik-titik ');
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = 'id-ID';
+            utterance.rate = 0.92; // Sedikit lebih pelan agar jelas untuk anak kelas 1
+            utterance.pitch = 1.1; // Nada sedikit ceria
+
+            // Cari suara bahasa Indonesia jika tersedia di perangkat
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find(v => v.lang.includes('id'));
+            if (idVoice) utterance.voice = idVoice;
+
+            if (btnElement) {
+                btnElement.classList.add('speaking');
+                utterance.onend = () => btnElement.classList.remove('speaking');
+                utterance.onerror = () => btnElement.classList.remove('speaking');
+            }
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Pastikan daftar suara dimuat di browser Chrome/Android
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        /* =========================================================================
+           3. HELPER SVG ILLUSTRATION GENERATORS
+           Membuat gambar bola pantai, apel, balon, timbangan, dan pola sesuai soal
+           ========================================================================= */
+        function svgBeachBall(size = 34) {
+            return `
+            <svg width="${size}" height="${size}" viewBox="0 0 40 40" class="inline-block drop-shadow-sm">
+                <circle cx="20" cy="20" r="18" fill="#FACC15" stroke="#475569" stroke-width="2"/>
+                <path d="M20 2 A18 18 0 0 1 38 20 L20 20 Z" fill="#EF4444"/>
+                <path d="M2 20 A18 18 0 0 1 20 2 L20 20 Z" fill="#3B82F6"/>
+                <path d="M20 38 A18 18 0 0 1 2 20 L20 20 Z" fill="#22C55E"/>
+                <circle cx="20" cy="20" r="4.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+                <circle cx="20" cy="20" r="18" fill="none" stroke="#334155" stroke-width="2"/>
+            </svg>`;
+        }
+
+        function svgApple(size = 34) {
+            return `
+            <svg width="${size}" height="${size}" viewBox="0 0 40 40" class="inline-block drop-shadow-sm">
+                <path d="M20 11 C15 6, 6 9, 6 19 C6 29, 14 36, 20 34 C26 36, 34 29, 34 19 C34 9, 25 6, 20 11 Z" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+                <path d="M20 11 Q21 5 25 4" fill="none" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="25" cy="7" rx="5" ry="2.5" fill="#22C55E" transform="rotate(-20 25 7)"/>
+                <ellipse cx="13" cy="16" rx="2.5" ry="4.5" fill="#FCA5A5" opacity="0.7" transform="rotate(-15 13 16)"/>
+            </svg>`;
+        }
+
+        function svgBalloon(size = 36) {
+            return `
+            <svg width="${size}" height="${size + 8}" viewBox="0 0 40 48" class="inline-block drop-shadow-sm">
+                <path d="M20 36 Q18 42 21 47" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+                <ellipse cx="20" cy="18" rx="13" ry="16" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>
+                <polygon points="17,34 23,34 20,37" fill="#2563EB"/>
+                <ellipse cx="15" cy="12" rx="3" ry="5" fill="#93C5FD" opacity="0.8" transform="rotate(-15 15 12)"/>
+            </svg>`;
+        }
+
+        function svgCrossedX(size = 36) {
+            return `
+            <svg width="${size}" height="${size + 8}" viewBox="0 0 40 48" class="inline-block">
+                <line x1="8" y1="8" x2="32" y2="32" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+                <line x1="32" y1="8" x2="8" y2="32" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+            </svg>`;
+        }
+
+        /* =========================================================================
+           4. DATA 10 SOAL LENGKAP SESUAI GAMBAR & BAHASA RAMAH ANAK KELAS 1
+           ========================================================================= */
+        const quizQuestions = [
+            {
+                id: 1,
+                type: 'mc',
+                question: 'Kelompok bola manakah yang sama banyak dengan 5?',
+                readText: 'Nomor 1. Kelompok bola manakah yang sama banyak dengan 5? Pilihan A: Kelompok A. Pilihan B: Kelompok B. Pilihan C: Kelompok C.',
+                visualHTML: `
+                    <div class="grid grid-cols-3 gap-2 sm:gap-4 w-full">
+                        <!-- Kotak A: 4 Bola -->
+                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 border-2 border-blue-300 flex flex-col items-center shadow-sm">
+                            <span class="w-7 h-7 rounded-full bg-blue-500 text-white font-display font-bold text-sm flex items-center justify-center mb-2">A</span>
+                            <div class="flex flex-wrap justify-center gap-1">
+                                ${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}
+                            </div>
+                        </div>
+                        <!-- Kotak B: 5 Bola -->
+                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 border-2 border-green-300 flex flex-col items-center shadow-sm">
+                            <span class="w-7 h-7 rounded-full bg-green-500 text-white font-display font-bold text-sm flex items-center justify-center mb-2">B</span>
+                            <div class="flex flex-wrap justify-center gap-1">
+                                ${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}
+                            </div>
+                        </div>
+                        <!-- Kotak C: 6 Bola -->
+                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 border-2 border-orange-300 flex flex-col items-center shadow-sm">
+                            <span class="w-7 h-7 rounded-full bg-orange-500 text-white font-display font-bold text-sm flex items-center justify-center mb-2">C</span>
+                            <div class="flex flex-wrap justify-center gap-1">
+                                ${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}${svgBeachBall(30)}
+                            </div>
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: 'Kelompok A' },
+                    { label: 'B', text: 'Kelompok B' },
+                    { label: 'C', text: 'Kelompok C' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Yuk kita hitung bersama! Kotak A ada 4 bola, Kotak B ada 5 bola, dan Kotak C ada 6 bola. Jadi, yang sama banyak dengan 5 adalah Kelompok B!'
+            },
+            {
+                id: 2,
+                type: 'mc',
+                question: 'Apakah timbangan ini seimbang?',
+                readText: 'Nomor 2. Apakah timbangan ini seimbang? Sebelah kiri ada 6 hati, dan sebelah kanan ada 3 hati. Pilihan A: Tidak, 6 tidak sama dengan 3. Pilihan B: Ya, 6 sama dengan 3. Pilihan C: Ya, seimbang.',
+                visualHTML: `
+                    <svg viewBox="0 0 320 195" class="w-full max-w-[310px] h-auto drop-shadow-sm">
+                        <!-- Alas & Tiang Timbangan Ungu -->
+                        <rect x="115" y="172" width="90" height="12" rx="6" fill="#6D28D9"/>
+                        <polygon points="145,172 175,172 164,55 156,55" fill="#7C3AED"/>
+                        
+                        <!-- Palang Timbangan Miring ke Kiri -->
+                        <line x1="65" y1="75" x2="255" y2="42" stroke="#F97316" stroke-width="7" stroke-linecap="round"/>
+                        <circle cx="160" cy="58" r="8" fill="#FACC15" stroke="#D97706" stroke-width="2"/>
+
+                        <!-- Tali & Piring Kiri (Lebih Berat / Turun) -->
+                        <line x1="65" y1="75" x2="35" y2="122" stroke="#64748B" stroke-width="2"/>
+                        <line x1="65" y1="75" x2="95" y2="122" stroke="#64748B" stroke-width="2"/>
+                        <path d="M 25 122 Q 65 148 105 122 Z" fill="#60A5FA" stroke="#2563EB" stroke-width="2"/>
+                        <!-- 6 Hati Merah di Kiri -->
+                        <text x="65" y="106" text-anchor="middle" font-size="14">❤️</text>
+                        <text x="65" y="120" text-anchor="middle" font-size="13" letter-spacing="-1">❤️❤️❤️❤️❤️</text>
+                        <!-- Label Angka 6 -->
+                        <rect x="52" y="142" width="26" height="22" rx="6" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+                        <text x="65" y="158" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="14" fill="#854D0E">6</text>
+
+                        <!-- Tali & Piring Kanan (Lebih Ringan / Naik) -->
+                        <line x1="255" y1="42" x2="225" y2="88" stroke="#64748B" stroke-width="2"/>
+                        <line x1="255" y1="42" x2="285" y2="88" stroke="#64748B" stroke-width="2"/>
+                        <path d="M 215 88 Q 255 114 295 88 Z" fill="#60A5FA" stroke="#2563EB" stroke-width="2"/>
+                        <!-- 3 Hati Merah di Kanan -->
+                        <text x="255" y="86" text-anchor="middle" font-size="14">❤️❤️❤️</text>
+                        <!-- Label Angka 3 -->
+                        <rect x="242" y="108" width="26" height="22" rx="6" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+                        <text x="255" y="124" text-anchor="middle" font-family="Fredoka" font-weight="bold" font-size="14" fill="#854D0E">3</text>
+                    </svg>
+                `,
+                options: [
+                    { label: 'A', text: 'Tidak, 6 tidak sama dengan 3' },
+                    { label: 'B', text: 'Ya, 6 = 3' },
+                    { label: 'C', text: 'Ya, seimbang' }
+                ],
+                correctAnswer: 'A',
+                explanation: 'Lihat posisi timbangannya, miring ya! Sebelah kiri ada 6 hati, sedangkan sebelah kanan ada 3 hati. Karena 6 lebih banyak dari 3, timbangannya tidak seimbang.'
+            },
+            {
+                id: 3,
+                type: 'mc',
+                question: 'Berapa bilangan yang harus ada di kotak?',
+                readText: 'Nomor 3. Berapa bilangan yang harus ada di kotak? 8 sama dengan 5 ditambah kotak tanda tanya. Pilihan A: 4. Pilihan B: 2. Pilihan C: 3.',
+                visualHTML: `
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-2">
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-100 border-3 border-amber-400 flex items-center justify-center font-display text-3xl font-bold text-slate-800 shadow">8</div>
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-blue-500 text-white flex items-center justify-center font-display text-2xl font-bold shadow">=</div>
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-100 border-3 border-amber-400 flex items-center justify-center font-display text-3xl font-bold text-slate-800 shadow">5</div>
+                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-green-500 text-white flex items-center justify-center font-display text-2xl font-bold shadow">+</div>
+                        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-purple-100 border-3 border-purple-500 border-dashed flex items-center justify-center font-display text-3xl font-bold text-purple-700 shadow">?</div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: '4' },
+                    { label: 'B', text: '2' },
+                    { label: 'C', text: '3' }
+                ],
+                correctAnswer: 'C',
+                explanation: 'Kita mau membuat angka 8 dari angka 5. Yuk hitung maju dari 5 sampai 8: enam, tujuh, delapan... ada 3 jari! Jadi 5 + 3 = 8. Kotak diisi 3 ya!'
+            },
+            {
+                id: 4,
+                type: 'mc',
+                question: 'Hitung jumlah apel berikut!',
+                readText: 'Nomor 4. Hitung jumlah apel berikut! Kotak kiri ada 7 apel ditambah kotak kanan ada 6 apel. Berapa jumlah semuanya? Pilihan A: 13. Pilihan B: 14. Pilihan C: 12.',
+                visualHTML: `
+                    <div class="flex flex-col items-center gap-3 w-full">
+                        <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                            <!-- Kotak 7 Apel (5 atas, 2 bawah) -->
+                            <div class="bg-white p-2.5 rounded-2xl border-2 border-slate-300 shadow-sm">
+                                <div class="grid grid-cols-5 gap-1">
+                                    ${svgApple(28)}${svgApple(28)}${svgApple(28)}${svgApple(28)}${svgApple(28)}
+                                    ${svgApple(28)}${svgApple(28)}
+                                </div>
+                            </div>
+                            <!-- Tanda Tambah -->
+                            <div class="w-9 h-9 rounded-full bg-green-500 text-white font-display font-bold text-xl flex items-center justify-center shadow">+</div>
+                            <!-- Kotak 6 Apel (5 atas, 1 bawah) -->
+                            <div class="bg-white p-2.5 rounded-2xl border-2 border-slate-300 shadow-sm">
+                                <div class="grid grid-cols-5 gap-1">
+                                    ${svgApple(28)}${svgApple(28)}${svgApple(28)}${svgApple(28)}${svgApple(28)}
+                                    ${svgApple(28)}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-full bg-blue-500 text-white font-display font-bold flex items-center justify-center">=</span>
+                            <span class="w-11 h-11 rounded-xl bg-purple-100 border-2 border-purple-500 font-display font-bold text-xl text-purple-700 flex items-center justify-center">?</span>
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: '13' },
+                    { label: 'B', text: '14' },
+                    { label: 'C', text: '12' }
+                ],
+                correctAnswer: 'A',
+                explanation: 'Kotak pertama ada 7 apel, kotak kedua ada 6 apel. Jika digabung semuanya: 7 + 6 = 13 apel. Hebat!'
+            },
+            {
+                id: 5,
+                type: 'mc',
+                question: 'Ada 12 balon. 5 balon terbang (dicoret). Berapa balon yang tersisa?',
+                readText: 'Nomor 5. Ada 12 balon. 5 balon terbang atau dicoret. Berapa balon yang tersisa? Pilihan A: 8. Pilihan B: 6. Pilihan C: 7.',
+                visualHTML: `
+                    <div class="bg-white p-3 sm:p-4 rounded-2xl border-2 border-slate-300 shadow-sm max-w-md w-full">
+                        <div class="grid grid-cols-5 sm:grid-cols-6 gap-2 justify-items-center">
+                            ${svgBalloon(32)}${svgBalloon(32)}${svgBalloon(32)}${svgBalloon(32)}${svgBalloon(32)}${svgBalloon(32)}${svgBalloon(32)}
+                            ${svgCrossedX(32)}${svgCrossedX(32)}${svgCrossedX(32)}${svgCrossedX(32)}${svgCrossedX(32)}
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: '8' },
+                    { label: 'B', text: '6' },
+                    { label: 'C', text: '7' }
+                ],
+                correctAnswer: 'C',
+                explanation: 'Awalnya ada 12 balon, lalu 5 balon terbang (tanda silang merah). Yuk hitung balon biru yang masih ada: 1, 2, 3, 4, 5, 6, 7. Jadi 12 - 5 = 7 balon!'
+            },
+            {
+                id: 6,
+                type: 'mc',
+                question: 'Jika 9 + 4 = 13, maka 13 - 4 = ...',
+                readText: 'Nomor 6. Jika 9 ditambah 4 sama dengan 13, maka 13 dikurangi 4 sama dengan berapa? Pilihan A: 4. Pilihan B: 9. Pilihan C: 13.',
+                visualHTML: `
+                    <div class="flex flex-col items-center gap-3 py-1">
+                        <div class="bg-white px-6 py-2.5 rounded-2xl border-2 border-amber-300 font-display text-2xl sm:text-3xl font-bold text-slate-700 shadow-sm">
+                            9 + 4 = <span class="text-green-600">13</span>
+                        </div>
+                        <div class="bg-purple-100 px-6 py-3 rounded-2xl border-3 border-purple-400 font-display text-2xl sm:text-3xl font-bold text-purple-900 shadow-sm">
+                            13 - 4 = <span class="inline-block w-10 text-center bg-white rounded-xl border-2 border-purple-500 text-purple-600">?</span>
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: '4' },
+                    { label: 'B', text: '9' },
+                    { label: 'C', text: '13' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Pengurangan adalah kebalikan dari penjumlahan! Kalau 9 + 4 = 13, berarti kalau 13 - 4 hasilnya kembali ke 9!'
+            },
+            {
+                id: 7,
+                type: 'mc',
+                question: 'Warna apa yang harus ada di kotak?',
+                readText: 'Nomor 7. Warna apa yang harus ada di kotak? Perhatikan polanya: Merah, Hijau, Merah, Hijau, Merah, lalu kotak tanda tanya. Pilihan A: Merah. Pilihan B: Hijau. Pilihan C: Biru.',
+                visualHTML: `
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 py-2">
+                        <!-- Merah -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-500 border-3 border-red-700 shadow relative">
+                            <div class="w-3 h-3 rounded-full bg-white/60 absolute top-2 left-2.5"></div>
+                        </div>
+                        <!-- Hijau -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-green-500 border-3 border-green-700 shadow relative">
+                            <div class="w-3 h-3 rounded-full bg-white/60 absolute top-2 left-2.5"></div>
+                        </div>
+                        <!-- Merah -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-500 border-3 border-red-700 shadow relative">
+                            <div class="w-3 h-3 rounded-full bg-white/60 absolute top-2 left-2.5"></div>
+                        </div>
+                        <!-- Hijau -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-green-500 border-3 border-green-700 shadow relative">
+                            <div class="w-3 h-3 rounded-full bg-white/60 absolute top-2 left-2.5"></div>
+                        </div>
+                        <!-- Merah -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-red-500 border-3 border-red-700 shadow relative">
+                            <div class="w-3 h-3 rounded-full bg-white/60 absolute top-2 left-2.5"></div>
+                        </div>
+                        <!-- Kotak ? -->
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-50 border-3 border-purple-500 flex items-center justify-center font-display text-2xl sm:text-3xl font-bold text-purple-700 shadow">
+                            ?
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: 'Merah' },
+                    { label: 'B', text: 'Hijau' },
+                    { label: 'C', text: 'Biru' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Pola warna ini berulang selang-seling: Merah – Hijau – Merah – Hijau – Merah. Setelah warna merah pasti Hijau!'
+            },
+            {
+                id: 8,
+                type: 'mc',
+                question: 'Gambar apa yang harus ada di kotak?',
+                readText: 'Nomor 8. Gambar apa yang harus ada di kotak? Polanya adalah: Bintang, Bintang, Bunga, Bintang, Bintang, lalu kotak tanda tanya. Pilihan A: Bunga. Pilihan B: Bintang. Pilihan C: Bola.',
+                visualHTML: `
+                    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 py-2">
+                        <span class="text-4xl sm:text-5xl drop-shadow-sm">⭐</span>
+                        <span class="text-4xl sm:text-5xl drop-shadow-sm">⭐</span>
+                        <span class="text-4xl sm:text-5xl drop-shadow-sm">🌸</span>
+                        <span class="text-4xl sm:text-5xl drop-shadow-sm">⭐</span>
+                        <span class="text-4xl sm:text-5xl drop-shadow-sm">⭐</span>
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-50 border-3 border-purple-500 flex items-center justify-center font-display text-2xl sm:text-3xl font-bold text-purple-700 shadow">
+                            ?
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: 'Bunga' },
+                    { label: 'B', text: 'Bintang' },
+                    { label: 'C', text: 'Bola' }
+                ],
+                correctAnswer: 'A',
+                explanation: 'Inti polanya adalah: Bintang – Bintang – Bunga. Setelah dua gambar bintang, gambar berikutnya adalah Bunga!'
+            },
+            {
+                id: 9,
+                type: 'mc',
+                question: 'Bunyi apa yang harus ada di kotak?',
+                readText: 'Nomor 9. Bunyi apa yang harus ada di kotak? Polanya adalah: TEPUK, TEPUK, HENTAK, TEPUK, TEPUK, lalu kotak tanda tanya. Pilihan A: TEPUK. Pilihan B: HENTAK. Pilihan C: DIAM.',
+                visualHTML: `
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 py-2">
+                        <div class="px-2.5 py-3 rounded-xl bg-blue-500 text-white font-display font-bold text-xs sm:text-sm shadow">TEPUK</div>
+                        <div class="px-2.5 py-3 rounded-xl bg-blue-500 text-white font-display font-bold text-xs sm:text-sm shadow">TEPUK</div>
+                        <div class="px-2.5 py-3 rounded-xl bg-orange-500 text-white font-display font-bold text-xs sm:text-sm shadow">HENTAK</div>
+                        <div class="px-2.5 py-3 rounded-xl bg-blue-500 text-white font-display font-bold text-xs sm:text-sm shadow">TEPUK</div>
+                        <div class="px-2.5 py-3 rounded-xl bg-blue-500 text-white font-display font-bold text-xs sm:text-sm shadow">TEPUK</div>
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-50 border-3 border-purple-500 flex items-center justify-center font-display text-2xl font-bold text-purple-700 shadow">
+                            ?
+                        </div>
+                    </div>
+                `,
+                options: [
+                    { label: 'A', text: 'TEPUK' },
+                    { label: 'B', text: 'HENTAK' },
+                    { label: 'C', text: 'DIAM' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Inti polanya adalah: TEPUK – TEPUK – HENTAK. Setelah dua kali TEPUK, bunyi selanjutnya adalah HENTAK!'
+            },
+            {
+                id: 10,
+                type: 'input',
+                question: 'Lengkapi kalimat matematika berikut!',
+                readText: 'Nomor 10. Lengkapi kalimat matematika berikut: 8 ditambah berapa sama dengan 15? Pilih angkanya pada tombol di bawah ya!',
+                visualHTML: `
+                    <div class="flex items-center justify-center gap-2 sm:gap-4 py-2 font-display text-3xl sm:text-4xl font-bold text-slate-800">
+                        <span class="bg-white px-4 py-2 rounded-2xl border-2 border-slate-300 shadow-sm">8</span>
+                        <span class="text-green-600">+</span>
+                        <span id="q10-box" class="min-w-[64px] h-14 px-3 rounded-2xl bg-amber-100 border-3 border-purple-500 text-purple-700 flex items-center justify-center shadow-inner">
+                            ?
+                        </span>
+                        <span class="text-blue-600">=</span>
+                        <span class="bg-white px-4 py-2 rounded-2xl border-2 border-slate-300 shadow-sm">15</span>
+                    </div>
+                `,
+                correctAnswer: '7',
+                explanation: 'Yuk hitung maju dari 8 sampai 15: 9, 10, 11, 12, 13, 14, 15... ada 7 langkah! Jadi 8 + 7 = 15.'
+            }
+        ];
+
+        /* =========================================================================
+           5. STATE APLIKASI & LOGIKA KUIS
+           ========================================================================= */
+        let currentIndex = 0;
+        let scoreCount = 0;
+        let studentName = 'Adik Pintar';
+        let userResults = []; // Menyimpan status benar/salah tiap nomor
+        let isAnswered = false;
+        let q10InputValue = '';
+
+        function startQuiz() {
+            AudioEngine.playClick();
+            const nameInput = document.getElementById('student-name').value.trim();
+            studentName = nameInput ? nameInput : 'Adik Pintar';
+
+            currentIndex = 0;
+            scoreCount = 0;
+            userResults = [];
+            
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            isAnswered = false;
+            q10InputValue = '';
+            const q = quizQuestions[currentIndex];
+
+            // Update Header Progress
+            document.getElementById('current-q-num').textContent = q.id;
+            document.getElementById('badge-q-num').textContent = q.id;
+            document.getElementById('star-count').textContent = scoreCount;
+            document.getElementById('progress-bar').style.width = `${(q.id / quizQuestions.length) * 100}%`;
+
+            // Animasi ulang kartu soal
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-pop');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('animate-pop');
+
+            // Teks & Visual
+            document.getElementById('question-text').textContent = q.question;
+            document.getElementById('visual-container').innerHTML = q.visualHTML;
+
+            // Sembunyikan kotak feedback
+            const feedbackBox = document.getElementById('feedback-box');
+            feedbackBox.classList.add('hidden');
+
+            // Render Tombol Pilihan (Soal 1-9) atau Keypad Angka (Soal 10)
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            if (q.type === 'mc') {
+                optionsContainer.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
+                q.options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.label = opt.label;
+                    btn.className = 'btn-option rounded-2xl p-3.5 sm:p-4 flex items-center gap-3 text-left cursor-pointer';
+                    btn.innerHTML = `
+                        <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-800 font-display font-bold text-lg flex items-center justify-center flex-shrink-0 border border-purple-300">
+                            ${opt.label}
+                        </span>
+                        <span class="font-display font-semibold text-base sm:text-lg text-slate-800 leading-tight">
+                            ${opt.text}
+                        </span>
+                    `;
+                    btn.onclick = () => handleMultipleChoiceAnswer(opt.label, btn);
+                    optionsContainer.appendChild(btn);
+                });
+            } else if (q.type === 'input') {
+                // Keypad Angka Besar Ramah Anak Kelas 1
+                optionsContainer.className = 'flex flex-col items-center gap-3';
+                optionsContainer.innerHTML = `
+                    <p class="text-sm font-bold text-purple-800">Ketuk angka jawabanmu di bawah ini:</p>
+                    <div class="grid grid-cols-5 gap-2 sm:gap-2.5 w-full max-w-sm">
+                        ${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(num => `
+                            <button type="button" onclick="appendDigit('${num}')"
+                                class="btn-option py-3 rounded-2xl font-display text-2xl font-bold text-purple-900 cursor-pointer">
+                                ${num}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="flex gap-3 w-full max-w-sm mt-1">
+                        <button type="button" onclick="clearDigit()"
+                            class="btn-3d bg-rose-100 text-rose-700 border-2 border-rose-300 font-display font-bold py-3 px-4 rounded-2xl flex-1 cursor-pointer">
+                            Hapus ⌫
+                        </button>
+                        <button type="button" id="btn-submit-q10" onclick="submitInputAnswer()"
+                            class="btn-3d btn-green text-white font-display text-lg font-bold py-3 px-6 rounded-2xl flex-[2] cursor-pointer">
+                            Cek Jawaban ✓
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        /* =========================================================================
+           6. PENANGANAN JAWABAN PILIHAN GANDA & ISIAN
+           ========================================================================= */
+        function handleMultipleChoiceAnswer(selectedLabel, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizQuestions[currentIndex];
+            const isCorrect = (selectedLabel === q.correctAnswer);
+
+            // Nonaktifkan semua tombol & tandai warna hijau/merah
+            const allButtons = document.querySelectorAll('#options-container button');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                const lbl = btn.dataset.label;
+                if (lbl === q.correctAnswer) {
+                    btn.classList.remove('btn-option');
+                    btn.classList.add('bg-green-100', 'border-3', 'border-green-500', 'shadow-md');
+                    btn.querySelector('span:first-child').classList.replace('bg-purple-100', 'bg-green-500');
+                    btn.querySelector('span:first-child').classList.replace('text-purple-800', 'text-white');
+                } else if (lbl === selectedLabel && !isCorrect) {
+                    btn.classList.remove('btn-option');
+                    btn.classList.add('bg-rose-100', 'border-3', 'border-rose-400');
+                    btn.querySelector('span:first-child').classList.replace('bg-purple-100', 'bg-rose-500');
+                    btn.querySelector('span:first-child').classList.replace('text-purple-800', 'text-white');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            processAnswerResult(isCorrect, q);
+        }
+
+        function appendDigit(digit) {
+            if (isAnswered) return;
+            AudioEngine.playClick();
+            if (q10InputValue.length < 2) {
+                q10InputValue += digit;
+                document.getElementById('q10-box').textContent = q10InputValue;
+            }
+        }
+
+        function clearDigit() {
+            if (isAnswered) return;
+            AudioEngine.playClick();
+            q10InputValue = '';
+            document.getElementById('q10-box').textContent = '?';
+        }
+
+        function submitInputAnswer() {
+            if (isAnswered) return;
+            const q10Box = document.getElementById('q10-box');
+            
+            if (q10InputValue === '') {
+                // Goyang lembut kotak jika belum memilih angka (tanpa alert)
+                AudioEngine.playWrong();
+                q10Box.classList.add('bg-rose-200', 'border-rose-500');
+                setTimeout(() => q10Box.classList.remove('bg-rose-200', 'border-rose-500'), 500);
+                speakText('Pilih dulu angkanya ya Adik!');
+                return;
+            }
+
+            isAnswered = true;
+            const q = quizQuestions[currentIndex];
+            const isCorrect = (parseInt(q10InputValue, 10) === parseInt(q.correctAnswer, 10));
+
+            // Nonaktifkan keypad
+            document.querySelectorAll('#options-container button').forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                q10Box.classList.remove('bg-amber-100', 'border-purple-500', 'text-purple-700');
+                q10Box.classList.add('bg-green-100', 'border-green-600', 'text-green-700');
+            } else {
+                q10Box.classList.remove('bg-amber-100', 'border-purple-500', 'text-purple-700');
+                q10Box.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-700');
+            }
+
+            processAnswerResult(isCorrect, q);
+        }
+
+        function processAnswerResult(isCorrect, q) {
+            userResults.push({ id: q.id, isCorrect });
+
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExp = document.getElementById('feedback-explanation');
+            const btnNextText = document.getElementById('btn-next-text');
+
+            feedbackBox.classList.remove('hidden', 'bg-green-50', 'border-green-400', 'text-green-900', 'bg-amber-50', 'border-amber-400', 'text-amber-950');
+
+            if (isCorrect) {
+                scoreCount++;
+                document.getElementById('star-count').textContent = scoreCount;
+                AudioEngine.playCorrect();
+                launchConfetti();
+
+                feedbackBox.classList.add('bg-green-50', 'border-green-400', 'text-green-900');
+                feedbackIcon.textContent = '🌟';
+                feedbackTitle.textContent = 'Hebat! Jawabanmu Benar!';
+                feedbackExp.textContent = q.explanation;
+            } else {
+                AudioEngine.playWrong();
+
+                feedbackBox.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-950');
+                feedbackIcon.textContent = '💡';
+                feedbackTitle.textContent = `Ups, kurang tepat. Jawaban yang benar adalah ${q.correctAnswer}.`;
+                feedbackExp.textContent = q.explanation;
+            }
+
+            btnNextText.textContent = (currentIndex === quizQuestions.length - 1) 
+                ? 'Lihat Nilai Akhir' 
+                : 'Lanjut Soal Berikutnya';
+
+            // Scroll halus ke kotak penjelasan agar langsung terbaca di layar HP
+            setTimeout(() => {
+                feedbackBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        function nextQuestion() {
+            AudioEngine.playClick();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        /* =========================================================================
+           7. LAYAR HASIL AKHIR & KONFETI
+           ========================================================================= */
+        function showResultScreen() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const finalScore = scoreCount * 10;
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('correct-total').textContent = scoreCount;
+
+            const trophyEl = document.getElementById('result-trophy');
+            const greetingEl = document.getElementById('result-greeting');
+            const subtitleEl = document.getElementById('result-subtitle');
+            const badgeEl = document.getElementById('pass-badge');
+
+            if (finalScore >= 70) {
+                AudioEngine.playCorrect();
+                launchConfetti();
+                trophyEl.textContent = '🏆';
+                greetingEl.textContent = `Selamat, ${studentName}!`;
+                subtitleEl.textContent = 'Kamu hebat sekali menyelesaikan semua soal!';
+                badgeEl.className = 'inline-block px-4 py-1.5 rounded-full font-bold text-sm bg-green-500 text-white shadow-sm';
+                badgeEl.textContent = '🌟 Lulus dengan Sangat Baik!';
+            } else {
+                trophyEl.textContent = '🌈';
+                greetingEl.textContent = `Tetap Semangat, ${studentName}!`;
+                subtitleEl.textContent = 'Belajar pelan-pelan pasti bisa. Ayo coba lagi!';
+                badgeEl.className = 'inline-block px-4 py-1.5 rounded-full font-bold text-sm bg-amber-400 text-purple-950 shadow-sm';
+                badgeEl.textContent = '💪 Yuk Berlatih Lagi!';
+            }
+
+            // Render kotak rincian nomor 1-10
+            const reviewGrid = document.getElementById('review-grid');
+            reviewGrid.innerHTML = userResults.map(item => `
+                <div class="p-2 rounded-2xl border-2 font-display font-bold text-sm flex flex-col items-center ${
+                    item.isCorrect 
+                    ? 'bg-green-100 border-green-400 text-green-800' 
+                    : 'bg-rose-100 border-rose-300 text-rose-800'
+                }">
+                    <span>No. ${item.id}</span>
+                    <span class="text-base">${item.isCorrect ? '✅' : '❌'}</span>
+                </div>
+            `).join('');
+        }
+
+        function restartQuiz() {
+            AudioEngine.playClick();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+        }
+
+        function readCurrentQuestion() {
+            const q = quizQuestions[currentIndex];
+            const btn = document.getElementById('btn-speak-question');
+            speakText(q.readText, btn);
+        }
+
+        function readCurrentExplanation() {
+            const q = quizQuestions[currentIndex];
+            const btn = document.getElementById('btn-speak-explanation');
+            speakText(q.explanation, btn);
+        }
+
+        function readResultSummary() {
+            const finalScore = scoreCount * 10;
+            const msg = finalScore >= 70 
+                ? `Selamat ${studentName}! Nilai kamu ${finalScore}. Kamu menjawab benar ${scoreCount} dari 10 soal. Hebat sekali!`
+                : `Tetap semangat ${studentName}! Nilai kamu ${finalScore}. Kamu menjawab benar ${scoreCount} dari 10 soal. Ayo tekan Main Lagi untuk berlatih!`;
+            speakText(msg);
+        }
+
+        function launchConfetti() {
+            const colors = ['#9333EA', '#FACC15', '#22C55E', '#3B82F6', '#F43F5E'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (Math.random() * 1.2 + 1.2) + 's';
+                piece.style.animationDelay = (Math.random() * 0.25) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2600);
+            }
+        }
+    </script>
+</body>
+</html>
